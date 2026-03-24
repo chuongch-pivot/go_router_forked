@@ -1,3 +1,5 @@
+Only changes here are adding check `.isCompleted`, if version upgrade requried, please proceed with it and re-apply this change if possible
+
 # go_router
 A declarative routing package for Flutter that uses the Router API to provide a
 convenient, url-based API for navigating between different screens. You can
