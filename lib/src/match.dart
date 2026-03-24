@@ -5,9 +5,10 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
+
+import 'package:collection/collection.dart';
 import 'package:logging/logging.dart';
 // TODO(loic-sharma): Remove meta library prefix.
 // https://github.com/flutter/flutter/issues/171410
@@ -485,7 +486,7 @@ class ImperativeRouteMatch extends RouteMatch {
   /// Called when the corresponding [Route] associated with this route match is
   /// completed.
   void complete([dynamic value]) {
-    completer.complete(value);
+    if (!completer.isCompleted) completer.complete(value);
   }
 
   @override
