@@ -122,8 +122,11 @@ class GoRouterDelegate extends RouterDelegate<RouteMatchList>
 
     RouteMatchBase walker = currentConfiguration.matches.last;
     while (walker is ShellRouteMatch) {
-      final NavigatorState potentialCandidate =
-          walker.navigatorKey.currentState!;
+      final potentialCandidate = walker.navigatorKey.currentState;
+
+      if (potentialCandidate == null) {
+        continue;
+      }
 
       final ModalRoute<dynamic>? modalRoute = ModalRoute.of(
         potentialCandidate.context,
