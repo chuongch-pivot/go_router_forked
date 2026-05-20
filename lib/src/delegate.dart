@@ -125,7 +125,7 @@ class GoRouterDelegate extends RouterDelegate<RouteMatchList>
       final potentialCandidate = walker.navigatorKey.currentState;
 
       if (potentialCandidate == null) {
-        continue;
+        break;
       }
 
       final ModalRoute<dynamic>? modalRoute = ModalRoute.of(
